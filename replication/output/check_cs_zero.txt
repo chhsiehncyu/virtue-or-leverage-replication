@@ -1,0 +1,24 @@
+== Prices at an intensity of zero: closed forms against model.eqm ==
+largest absolute difference between the closed forms and the computed prices: 8.88e-16
+parameter values at which a price comparison disagrees with its bound: 0
+high-end tier: the bound for the own hotel is below the bound for the incumbent at every (h, r): True
+high-end tier: below the bound both hotels are booked at lambda = 0 and the OTA does not gain from the price cut: True
+consumer surplus at lambda = 0 is higher under the agency contract whenever the bounds hold: True
+
+== Bounds quoted in Section 4.3 ==
+baseline: high-end 1.228 ; economy 1.349 (own hotel) and 1.341 (incumbent)
+baseline: bounds of Section 3 on the quality cost: 1.026 and 0.930
+h = 1.3, r = 0.1: high-end bound 1.497 (incumbent 1.576) ; first bound of Section 3 1.068
+h = 1.3, r = 0.2: high-end bound 1.228 (incumbent 1.288) ; first bound of Section 3 1.026
+h = 1.3, r = 0.3: high-end bound 0.999 (incumbent 1.044) ; first bound of Section 3 0.983
+h = 1.3, r = 0.4: high-end bound 0.802 (incumbent 0.834) ; first bound of Section 3 0.940
+l = 0.9, r = 0.1: economy bounds 1.673 and 1.653 ; second bound of Section 3 0.994
+l = 0.9, r = 0.2: economy bounds 1.349 and 1.341 ; second bound of Section 3 0.930
+l = 0.9, r = 0.3: economy bounds 1.078 and 1.077 ; second bound of Section 3 0.859
+l = 0.9, r = 0.4: economy bounds 0.848 and 0.853 ; second bound of Section 3 0.779
+economy tier: the bound for the incumbent is the lower one exactly when l > 2r/(1-r); at the baseline 2r/(1-r) = 0.500
+
+== Ranking by consumer surplus at the cases quoted ==
+high-end, c = 0.70, r = 0.2: CS(merchant) - CS(agency) at lambda = 0: -0.0771 ; changes of sign: 1 ; c below the bound: True
+high-end, c = 0.82, r = 0.4: CS(merchant) - CS(agency) at lambda = 0: -0.0001 ; changes of sign: 1 ; c below the bound: False
+high-end, c = 0.90, r = 0.4: CS(merchant) - CS(agency) at lambda = 0: +0.0088 ; changes of sign: 0 ; c below the bound: False

@@ -1,0 +1,45 @@
+Share of the OTA's own hotel in total bookings
+  HM: 0.6192 at lambda = 0, 0.6192 at 0.5, 0.6192 at 1
+  HA: 0.3866 at lambda = 0, 0.4747 at 0.5, 0.6146 at 1
+  LM: 0.7555 at lambda = 0, 0.7555 at 0.5, 0.7555 at 1
+  LA: 0.5076 at lambda = 0, 0.6123 at 0.5, 1.0000 at 1
+  HA: the share exceeds one half for lambda above 0.6113
+  HA: both prices fall from 0 to 1: own price 0.7501 to 0.6882, incumbent price 0.5072 to 0.4834
+Merchant contract, high-end tier, relative to lambda = 0
+  lambda = 0.1: OTA profit -0.28 percent, consumer surplus +10.80 percent, incumbent profit +5.26 percent
+  lambda = 0.5: OTA profit -11.11 percent, consumer surplus +77.78 percent, incumbent profit +33.33 percent
+Agency contract with r = 0.2, high-end tier, relative to lambda = 0
+  lambda = 0.1: OTA profit -0.41 percent, consumer surplus +0.94 percent, incumbent profit -4.22 percent, total welfare +0.114 percent
+  lambda = 0.5: OTA profit -3.90 percent, consumer surplus +5.91 percent, incumbent profit -23.97 percent, total welfare +0.532 percent
+  lambda = 1.0: OTA profit -17.96 percent, consumer surplus +17.10 percent, incumbent profit -56.62 percent, total welfare +0.593 percent
+  total welfare highest at 0.814; from there to lambda = 1 consumer surplus +4.59 percent and total welfare -0.100 percent
+Incumbent profit, high-end tier: merchant 0.00597 at 0 and 0.01194 at 1; agency with r = 0.2 0.01687 at 0 and 0.00732 at 1
+Profit-maximizing OTA (lambda = 0): merchant contract, agency with r = 0.2, agency with the chosen commission
+  H tier, chosen commission 0.4676
+    merchant         OTA profit 0.09952, incumbent profit 0.00597, consumer surplus 0.04976, total welfare 0.15525, prices 0.9458 and 0.7012
+    agency, r = 0.2  OTA profit 0.06088, incumbent profit 0.01687, consumer surplus 0.12684, total welfare 0.20459, prices 0.7501 and 0.5072
+    agency, chosen   OTA profit 0.10405, incumbent profit 0.00358, consumer surplus 0.04858, total welfare 0.15621, prices 0.9571 and 0.6969
+    consumer surplus under agency with r = 0.2 relative to merchant: 2.549
+  L tier, chosen commission 0.4766
+    merchant         OTA profit 0.10628, incumbent profit 0.00140, consumer surplus 0.05314, total welfare 0.16082, prices 0.5917 and 0.6834
+    agency, r = 0.2  OTA profit 0.05712, incumbent profit 0.00616, consumer surplus 0.14666, total welfare 0.20994, prices 0.3930 and 0.4652
+    agency, chosen   OTA profit 0.10735, incumbent profit 0.00089, consumer surplus 0.05261, total welfare 0.16084, prices 0.5948 and 0.6817
+    consumer surplus under agency with r = 0.2 relative to merchant: 2.760
+Commission chosen by the OTA, high-end tier
+  0.4676 at 0 and 0.3753 at 0.5, a fall of 19.7 percent
+  OTA profit with the chosen commission is highest at lambda = 0.0265, 0.0156 percent above its level at 0
+Direct channel under rate parity, agency contract with r = 0.2: the model is the main model at the commission r(1 - alpha)
+  alpha = 0.0: incumbent profit 0.01687 at 0 and 0.00732 at 1 (-56.6 percent)
+  alpha = 0.1: incumbent profit 0.01791 at 0 and 0.00781 at 1 (-56.4 percent)
+  alpha = 0.3: incumbent profit 0.01998 at 0 and 0.00878 at 1 (-56.1 percent)
+Weight held by the incumbent (mu), high-end tier, profit-maximizing OTA
+  agency with r = 0.2, mu = 0.25: incumbent profit -13.3 percent, consumer surplus +5.4 percent, incumbent price 0.5072 to 0.4913
+  agency with r = 0.2, mu = 0.50: incumbent profit -38.6 percent, consumer surplus +12.7 percent, incumbent price 0.5072 to 0.4710
+  merchant, mu from 0 to 1: wholesale rate 0.4025 to 0.3850, OTA profit +0.00232, consumer surplus +0.00116, incumbent profit -0.00066 (-11.1 percent)
+Incumbent sells only through a rival OTA to the same travellers and pays that OTA the commission r = 0.2
+  lambda = 0.0: prices 0.6873 and 0.4831, bookings 0.3193 and 0.1976, incumbent profit 0.00721; gains from another own price -1.9e-11 (OTA), -7.9e-11 (incumbent)
+  lambda = 0.5: prices 0.6507 and 0.4690, bookings 0.3945 and 0.1365, incumbent profit 0.00344; gains from another own price -2.4e-09 (OTA), -1.9e-10 (incumbent)
+  lambda = 0.8: prices 0.6191 and 0.4568, bookings 0.4593 and 0.0838, incumbent profit 0.00130; gains from another own price -3.5e-09 (OTA), -8.4e-09 (incumbent)
+  lambda = 0.9: prices 0.6061 and 0.4519, bookings 0.4859 and 0.0622, incumbent profit 0.00071; gains from another own price -9.0e-10 (OTA), -6.4e-09 (incumbent)
+  lambda = 1.0: prices 0.5915 and 0.4462, bookings 0.5158 and 0.0379, incumbent profit 0.00027; gains from another own price +0.0e+00 (OTA), -8.7e-09 (incumbent)
+  the first-order solution is an equilibrium up to lambda = 1.000; incumbent profit 0.00721 at 0 and 0.00027 there (-96.3 percent); main model 0.01687 and 0.00732 (-56.6 percent)

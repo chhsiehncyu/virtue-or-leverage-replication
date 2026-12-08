@@ -1,0 +1,188 @@
+1. Direct channel with rate parity (share alpha of the incumbent's bookings)
+  merchant, H tier, alpha = 0.1: w 0.3700, 0.3816, 0.4053 | incumbent profit 0.0063, 0.0085, 0.0133 | OTA profit 0.0995, 0.0862, -0.0157 | CS 0.0516, 0.0928, 0.2145
+     OTA profit is zero at lambda = 0.964; w rises throughout: True; incumbent profit rises throughout: True
+     closed form of the wholesale rate agrees with the computed rate (largest difference 3.9e-16)
+     check lambda = 0.0: gain of the OTA from other retail prices -8.5e-07; gain of the incumbent from another wholesale rate -1.8e-09
+     check lambda = 0.5: gain of the OTA from other retail prices -3.2e-06; gain of the incumbent from another wholesale rate -2.0e-09
+     check lambda = 1.0: gain of the OTA from other retail prices -1.8e-06; gain of the incumbent from another wholesale rate -4.0e-10
+  merchant, H tier, alpha = 0.2: w 0.3310, 0.3585, 0.4167 | incumbent profit 0.0066, 0.0092, 0.0149 | OTA profit 0.0994, 0.0833, -0.0372 | CS 0.0536, 0.0980, 0.2346
+     OTA profit is zero at lambda = 0.922; w rises throughout: True; incumbent profit rises throughout: True
+     closed form of the wholesale rate agrees with the computed rate (largest difference 3.3e-16)
+     check lambda = 0.0: gain of the OTA from other retail prices -1.5e-06; gain of the incumbent from another wholesale rate -1.6e-09
+     check lambda = 0.5: gain of the OTA from other retail prices -2.9e-06; gain of the incumbent from another wholesale rate -6.1e-09
+     check lambda = 1.0: gain of the OTA from other retail prices -1.4e-06; gain of the incumbent from another wholesale rate -3.6e-09
+  agency, H tier, alpha = 0.1 (commission 0.18 in the main model): incumbent profit 0.0179, 0.0136, 0.0078 (margin on the remaining price (1 - r(1-alpha)) p_I - c/2)
+  merchant, L tier, alpha = 0.1: w 0.3321, 0.3442, 0.3688 | incumbent profit 0.0015, 0.0020, 0.0031 | OTA profit 0.1063, 0.0927, -0.0121 | CS 0.0545, 0.0979, 0.2245
+     OTA profit is zero at lambda = 0.974; w rises throughout: True; incumbent profit rises throughout: True
+     check lambda = 0.0: gain of the OTA from other retail prices -1.2e-05; gain of the incumbent from another wholesale rate -8.3e-09
+     check lambda = 0.5: gain of the OTA from other retail prices -2.6e-06; gain of the incumbent from another wholesale rate -2.2e-09
+     check lambda = 1.0: gain of the OTA from other retail prices -4.4e-06; gain of the incumbent from another wholesale rate -4.6e-09
+  merchant, L tier, alpha = 0.2: w 0.2899, 0.3183, 0.3772 | incumbent profit 0.0016, 0.0022, 0.0035 | OTA profit 0.1062, 0.0905, -0.0283 | CS 0.0561, 0.1019, 0.2399
+     OTA profit is zero at lambda = 0.942; w rises throughout: True; incumbent profit rises throughout: True
+     check lambda = 0.0: gain of the OTA from other retail prices -3.5e-06; gain of the incumbent from another wholesale rate -2.3e-09
+     check lambda = 0.5: gain of the OTA from other retail prices -1.5e-06; gain of the incumbent from another wholesale rate -7.6e-09
+     check lambda = 1.0: gain of the OTA from other retail prices -1.1e-06; gain of the incumbent from another wholesale rate -3.1e-08
+  agency, L tier, alpha = 0.1 (commission 0.18 in the main model): incumbent profit 0.0066, 0.0043, 0.0016 (margin on the remaining price (1 - r(1-alpha)) p_I - c/2)
+
+2. Rival OTA with its own travellers (share beta), one wholesale rate or one price for both OTAs
+  merchant, H tier, beta = 0.05: w 0.4058, 0.4050, 0.4041 (main model 0.4025) | incumbent profit 0.00648, 0.00837, 0.01214 | sells through both OTAs at lambda = 0, 0.5, 1: True, True, True; at 101 of 101 intensities | profit through the rival OTA alone 0.00264
+  agency,   H tier, beta = 0.05: booked on both platforms is an equilibrium for lambda 0.00 to 1.00, profit 0.01778 at 0, 0.01367 at 0.5, 0.00800 at 1 | rival OTA only is an equilibrium for lambda 0.93 to 1.00, profit 0.00316 | neither at 0 of 101 intensities
+            change of the profit between 0 and 1 when booked on both platforms: -55.0 percent (main model -56.6 percent)
+  merchant, H tier, beta = 0.10: w 0.4093, 0.4076, 0.4059 (main model 0.4025) | incumbent profit 0.00704, 0.00880, 0.01236 | sells through both OTAs at lambda = 0, 0.5, 1: True, True, True; at 101 of 101 intensities | profit through the rival OTA alone 0.00528
+  agency,   H tier, beta = 0.10: booked on both platforms is an equilibrium for lambda 0.00 to 1.00, profit 0.01876 at 0, 0.01458 at 0.5, 0.00875 at 1 | rival OTA only is an equilibrium for lambda 0.88 to 1.00, profit 0.00633 | neither at 0 of 101 intensities
+            change of the profit between 0 and 1 when booked on both platforms: -53.4 percent (main model -56.6 percent)
+  merchant, H tier, beta = 0.20: w 0.6750, 0.6750, 0.4101 (main model 0.4025) | incumbent profit 0.01056, 0.01056, 0.01290 | sells through both OTAs at lambda = 0, 0.5, 1: False, False, True; at 34 of 101 intensities | profit through the rival OTA alone 0.01056
+  agency,   H tier, beta = 0.20: booked on both platforms is an equilibrium for lambda 0.00 to 0.84, profit 0.02095 at 0, 0.01663 at 0.5, 0.01048 at 1 | rival OTA only is an equilibrium for lambda 0.81 to 1.00, profit 0.01266 | neither at 0 of 101 intensities
+  merchant, H tier, beta = 0.30: w 0.6750, 0.6750, 0.6750 (main model 0.4025) | incumbent profit 0.01584, 0.01584, 0.01584 | sells through both OTAs at lambda = 0, 0.5, 1: False, False, False; at 0 of 101 intensities | profit through the rival OTA alone 0.01584
+  agency,   H tier, beta = 0.30: booked on both platforms is an equilibrium for lambda 0.00 to 0.50, profit 0.02348 at 0, 0.01906 at 0.5, 0.01259 at 1 | rival OTA only is an equilibrium for lambda 0.75 to 1.00, profit 0.01898 | neither at 24 of 101 intensities
+  merchant, L tier, beta = 0.05: w 0.6750, 0.6750, 0.3676 (main model 0.3667) | incumbent profit 0.00264, 0.00264, 0.00294 | sells through both OTAs at lambda = 0, 0.5, 1: False, False, True; at 13 of 101 intensities | profit through the rival OTA alone 0.00264
+  agency,   L tier, beta = 0.05: booked on both platforms is an equilibrium for lambda 0.00 to 0.73, profit 0.00667 at 0, 0.00441 at 0.5, 0.00175 at 1 | rival OTA only is an equilibrium for lambda 0.83 to 1.00, profit 0.00316 | neither at 9 of 101 intensities
+  merchant, L tier, beta = 0.10: w 0.6750, 0.6750, 0.6750 (main model 0.3667) | incumbent profit 0.00528, 0.00528, 0.00528 | sells through both OTAs at lambda = 0, 0.5, 1: False, False, False; at 0 of 101 intensities | profit through the rival OTA alone 0.00528
+  agency,   L tier, beta = 0.10: booked on both platforms is an equilibrium for lambda 0.00 to 0.20, profit 0.00724 at 0, 0.00488 at 0.5, 0.00206 at 1 | rival OTA only is an equilibrium for lambda 0.79 to 1.00, profit 0.00633 | neither at 58 of 101 intensities
+  merchant, L tier, beta = 0.20: w 0.6750, 0.6750, 0.6750 (main model 0.3667) | incumbent profit 0.01056, 0.01056, 0.01056 | sells through both OTAs at lambda = 0, 0.5, 1: False, False, False; at 0 of 101 intensities | profit through the rival OTA alone 0.01056
+  agency,   L tier, beta = 0.20: booked on both platforms is an equilibrium for lambda none, profit 0.00857 at 0, 0.00600 at 0.5, 0.00283 at 1 | rival OTA only is an equilibrium for lambda 0.74 to 1.00, profit 0.01266 | neither at 74 of 101 intensities
+  merchant, L tier, beta = 0.30: w 0.6750, 0.6750, 0.6750 (main model 0.3667) | incumbent profit 0.01584, 0.01584, 0.01584 | sells through both OTAs at lambda = 0, 0.5, 1: False, False, False; at 0 of 101 intensities | profit through the rival OTA alone 0.01584
+  agency,   L tier, beta = 0.30: booked on both platforms is an equilibrium for lambda none, profit 0.01020 at 0, 0.00742 at 0.5, 0.00384 at 1 | rival OTA only is an equilibrium for lambda 0.69 to 1.00, profit 0.01898 | neither at 69 of 101 intensities
+  separate terms for the two OTAs, high-end tier, beta = 0.3: merchant 0.0200 to 0.0242; agency 0.0308 to 0.0241
+
+3. Two OTAs that sell the same rooms of the incumbent
+  merchant, H tier: w 0.4536, 0.4307, 0.4025 | incumbent profit 0.0286, 0.0210, 0.0119 | OTA profit 0.0219, 0.0143, 0.0000 | CS 0.1602, 0.1764, 0.1990 | incumbent bookings 0.2762, 0.2600, 0.2275
+     check lambda = 0.0: gain of the OTA from another own price -7.5e-09
+     check lambda = 0.5: gain of the OTA from another own price -2.8e-08
+     check lambda = 1.0: gain of the OTA from another own price -5.6e-17
+     closed forms of the wholesale rate and of the incumbent profit agree with the computed values (largest differences 9.8e-06 and 1.1e-09)
+  agency, H tier, beta = 0.3: incumbent profit 0.01344, 0.00925, 0.00404 (-69.9 percent between 0 and 1) | p_T 0.7306, 0.7030, 0.6575 | p_I 0.4998, 0.4891, 0.4716
+     check lambda = 0.0: gain of the OTA -4.0e-08 (best price 0.7305); gain of the incumbent -4.7e-11
+     check lambda = 0.5: gain of the OTA -3.4e-09 (best price 0.7030); gain of the incumbent -3.6e-08
+     check lambda = 1.0: gain of the OTA -1.5e-09 (best price 0.6575); gain of the incumbent -3.7e-08
+  agency, H tier, beta = 0.5: incumbent profit 0.01141, 0.00725, 0.00245 (-78.5 percent between 0 and 1) | p_T 0.7179, 0.6876, 0.6379 | p_I 0.4949, 0.4832, 0.4641
+     check lambda = 0.0: gain of the OTA -1.5e-08 (best price 0.7180); gain of the incumbent -5.2e-08
+     check lambda = 0.5: gain of the OTA -3.7e-08 (best price 0.6875); gain of the incumbent -3.2e-09
+     check lambda = 1.0: gain of the OTA -1.3e-08 (best price 0.6380); gain of the incumbent -3.5e-08
+  merchant, L tier: w 0.3948, 0.3814, 0.3667 | incumbent profit 0.0110, 0.0069, 0.0028 | OTA profit 0.0143, 0.0088, 0.0000 | CS 0.1903, 0.2001, 0.2126 | incumbent bookings 0.2463, 0.2200, 0.1675
+     check lambda = 0.0: gain of the OTA from another own price -1.2e-07
+     check lambda = 0.5: gain of the OTA from another own price -4.3e-08
+     check lambda = 1.0: gain of the OTA from another own price -5.6e-17
+  agency, L tier, beta = 0.3: incumbent profit 0.00298, 0.00116, 0.00000 (-99.9 percent between 0 and 1) | p_T 0.3761, 0.3616, 0.3387 | p_I 0.4568, 0.4496, 0.4381
+     check lambda = 0.0: gain of the OTA -7.9e-08 (best price 0.3760); gain of the incumbent -1.4e-08
+     check lambda = 0.5: gain of the OTA -1.1e-07 (best price 0.3618); gain of the incumbent -3.6e-08
+     check lambda = 1.0: gain of the OTA +1.7e-03 (best price 0.2835); gain of the incumbent -8.1e-08
+  agency, L tier, beta = 0.5: incumbent profit 0.00153, 0.00024, -0.00000 (-100.0 percent between 0 and 1) | p_T 0.3652, 0.3485, 0.3222 | p_I 0.4513, 0.4430, 0.4298
+     check lambda = 0.0: gain of the OTA -9.4e-08 (best price 0.3653); gain of the incumbent -5.0e-08
+     check lambda = 0.5: gain of the OTA -5.0e-09 (best price 0.3485); gain of the incumbent -1.2e-09
+     check lambda = 1.0: gain of the OTA +8.3e-04 (best price 0.2835); gain of the incumbent +0.0e+00
+
+4. Capacity limits (high-end tier)
+  without limits, lambda = 0.0: merchant bookings 0.1850 (own) and 0.1137 (incumbent); agency 0.1905 and 0.3023
+  without limits, lambda = 0.5: merchant bookings 0.2467 (own) and 0.1517 (incumbent); agency 0.2381 and 0.2636
+  without limits, lambda = 1.0: merchant bookings 0.3700 (own) and 0.2275 (incumbent); agency 0.3175 and 0.1991
+  merchant, own hotel with K = 0.15 rooms: w 0.5250, 0.5625, 0.6000 (formula 0.5250, 0.5625, 0.6000) | all K rooms booked True, True, True; at every intensity: True | incumbent bookings 0.0875, 0.1417, 0.2500 | incumbent profit 0.0153, 0.0301, 0.0625 | w rises throughout: True
+  merchant, own hotel with K = 0.20 rooms: w 0.4750, 0.5250, 0.5750 (formula 0.4750, 0.5250, 0.5750) | all K rooms booked True, True, True; at every intensity: True | incumbent bookings 0.0625, 0.1167, 0.2250 | incumbent profit 0.0078, 0.0204, 0.0506 | w rises throughout: True
+  merchant, own hotel with K = 0.30 rooms: w 0.4025, 0.4025, 0.5250 (formula 0.3750, 0.4500, 0.5250) | all K rooms booked False, False, True; at every intensity: False | incumbent bookings 0.1138, 0.1517, 0.1750 | incumbent profit 0.0060, 0.0080, 0.0306 | w rises throughout: True
+     check K = 0.20, lambda = 0.0: gain of the OTA from other retail prices with at most K bookings of its own hotel +0.0e+00
+     check K = 0.20, lambda = 0.5: gain of the OTA from other retail prices with at most K bookings of its own hotel -5.2e-07
+     check K = 0.20, lambda = 1.0: gain of the OTA from other retail prices with at most K bookings of its own hotel +5.6e-17
+  merchant, incumbent with K = 0.05 rooms: w 0.4319, 0.4377, 0.4435 (formula 0.4319, 0.4377, 0.4435) | all K rooms booked True, True, True | incumbent profit 0.0041, 0.0044, 0.0047 | bookings of the OTA's own hotel 0.2340, 0.3249, 0.5065
+  merchant, incumbent with K = 0.10 rooms: w 0.4088, 0.4204, 0.4319 (formula 0.4088, 0.4204, 0.4319) | all K rooms booked True, True, True | incumbent profit 0.0059, 0.0070, 0.0082 | bookings of the OTA's own hotel 0.1956, 0.2864, 0.4681
+     check K = 0.10, lambda = 0.0: gain of the OTA from other retail prices with at most K bookings of the incumbent -6.2e-06
+     check K = 0.10, lambda = 0.5: gain of the OTA from other retail prices with at most K bookings of the incumbent -7.1e-06
+     check K = 0.10, lambda = 1.0: gain of the OTA from other retail prices with at most K bookings of the incumbent -5.0e-06
+  agency, own hotel with K = 0.20 rooms, incumbent first: p_I = (1 - K + c/[2(1-r)])/2 = 0.6188, p_T = 0.8588, incumbent profit 0.0263 at every intensity at which all K rooms are booked
+     lambda = 0.0: without the limit the OTA would book 0.3392 rooms of its own hotel at this price of the incumbent (all K rooms booked: True)
+     lambda = 0.5: without the limit the OTA would book 0.3976 rooms of its own hotel at this price of the incumbent (all K rooms booked: True)
+     lambda = 1.0: without the limit the OTA would book 0.4498 rooms of its own hotel at this price of the incumbent (all K rooms booked: True)
+     the OTA would book more than K rooms at every intensity: True
+1. Order of moves under the agency contract (the incumbent sets its price first)
+  H tier: p_T 0.7680, 0.7348, 0.6890 | p_I 0.5371, 0.5153, 0.4876 | incumbent profit 0.0185, 0.0135, 0.0074 | CS 0.1151, 0.1282, 0.1475 | incumbent bookings 0.2325, 0.2163, 0.1838
+      prices set at the same time: incumbent profit 0.0169, 0.0128, 0.0073
+      a higher intensity lowers both prices: True, True; lowers the incumbent profit: True; raises CS: True; raises total welfare: True; incumbent booked at every intensity: True
+      OTA prefers agency for lambda from 0.7571 to 0.9421; CS higher under merchant from 0.8028; lowest intensity without bookings for the incumbent: none
+      closed form of the incumbent price agrees with the computed price (largest difference 1.1e-05)
+  L tier: p_T 0.4018, 0.3855, 0.3635 | p_I 0.4815, 0.4679, 0.4442 | incumbent profit 0.0071, 0.0043, 0.0010 | CS 0.1400, 0.1486, 0.1618 | incumbent bookings 0.2025, 0.1763, 0.1922
+      prices set at the same time: incumbent profit 0.0062, 0.0040, 0.0000
+      a higher intensity lowers both prices: True, True; lowers the incumbent profit: True; raises CS: True; raises total welfare: True; incumbent booked at every intensity: True
+      OTA prefers agency for lambda from 0.8200 to 0.8731; CS higher under merchant from 0.8312; lowest intensity without bookings for the incumbent: none
+
+2. Second independent hotel of quality s (high-end tier)
+  merchant, s = 0.8: w1 0.3715, 0.3715, 0.3715 | w2 0.2606, 0.2606, 0.2606 | profits of the incumbent 0.00192, 0.00256, 0.00384 | of the second hotel 0.00418, 0.00558, 0.00837 | bookings at 1 relative to 0: 2.000, 2.000, 2.000
+  agency,   s = 0.8: profits of the incumbent 0.00349, 0.00257, 0.00126 (-64 percent) | of the second hotel 0.00975, 0.00918, 0.00820 (-16 percent) | prices at 0: 0.7220, 0.4604, 0.3242, at 1: 0.6817, 0.4512, 0.3205 | bookings at 1: 0.2317, 0.1146, 0.2531
+     check lambda = 0.0: gains from another own price (OTA, incumbent, second hotel): +1.4e-06, -3.0e-07, +8.0e-07
+     check lambda = 0.5: gains from another own price (OTA, incumbent, second hotel): -3.3e-07, +1.7e-07, -1.5e-06
+     check lambda = 1.0: gains from another own price (OTA, incumbent, second hotel): +5.5e-07, -4.2e-07, -8.1e-07
+  merchant, s = 0.6: w1 0.3821, 0.3821, 0.3821 | w2 0.1776, 0.1776, 0.1776 | profits of the incumbent 0.00300, 0.00400, 0.00600 | of the second hotel 0.00555, 0.00740, 0.01110 | bookings at 1 relative to 0: 2.000, 2.000, 2.000
+  agency,   s = 0.6: profits of the incumbent 0.00654, 0.00483, 0.00248 (-62 percent) | of the second hotel 0.01354, 0.01288, 0.01177 (-13 percent) | prices at 0: 0.7307, 0.4749, 0.2212, at 1: 0.6836, 0.4605, 0.2169 | bookings at 1: 0.2565, 0.1345, 0.2476
+     check lambda = 0.0: gains from another own price (OTA, incumbent, second hotel): -2.2e-06, +5.1e-07, +2.6e-07
+     check lambda = 0.5: gains from another own price (OTA, incumbent, second hotel): +4.1e-07, -7.8e-07, +1.4e-06
+     check lambda = 1.0: gains from another own price (OTA, incumbent, second hotel): +4.6e-07, -6.7e-07, +2.0e-07
+
+3. Wholesale rate set by Nash bargaining (b is the weight of the OTA)
+  H tier, b = 0.25: w at lambda = 0, 0.5, 1: 0.38937, 0.38937, 0.38937
+  H tier, b = 0.50: w at lambda = 0, 0.5, 1: 0.37625, 0.37625, 0.37625
+  H tier, b = 0.75: w at lambda = 0, 0.5, 1: 0.36312, 0.36312, 0.36312
+  L tier, b = 0.25: w at lambda = 0, 0.5, 1: 0.36256, 0.36256, 0.36256
+  L tier, b = 0.50: w at lambda = 0, 0.5, 1: 0.35838, 0.35837, 0.35837
+  L tier, b = 0.75: w at lambda = 0, 0.5, 1: 0.35419, 0.35419, 0.35419
+
+4. Intensities above one
+  merchant, H tier: total welfare highest at 1.029 (formula) and 1.029 (grid); OTA profit at 1.05: -0.0221
+  agency,   H tier: total welfare at 1.0, 1.1, 1.2, 1.3: 0.2058, 0.2054, 0.1810, 0.1576 | incumbent booked at these intensities: True, True, False, False | welfare falls throughout above one: True
+  merchant, L tier: total welfare highest at 1.007 (formula) and 1.007 (grid); OTA profit at 1.05: -0.0236
+  agency,   L tier: total welfare at 1.0, 1.1, 1.2, 1.3: 0.2112, 0.2085, 0.1980, 0.1724 | incumbent booked at these intensities: False, False, False, False | welfare falls throughout above one: True
+
+5. Other distributions of valuations
+  Uniform                agency: incumbent profit -57%, CS +17%, p_T -8%, p_I -5%, own bookings +67%, incumbent bookings -34%; largest gain from another own price at 0, 0.5 and 1: 0.0e+00 | merchant: w 0.4025 to 0.4025 (-0.00%), incumbent share 0.381 to 0.381
+  Power function, k = 2  agency: incumbent profit -37%, CS +16%, p_T -6%, p_I -4%, own bookings +69%, incumbent bookings -13%; largest gain from another own price at 0, 0.5 and 1: -1.7e-09 | merchant: w 0.4058 to 0.4058 (-0.00%), incumbent share 0.589 to 0.589
+  Power function, k = 3  agency: incumbent profit -25%, CS +15%, p_T -4%, p_I -3%, own bookings +69%, incumbent bookings -4%; largest gain from another own price at 0, 0.5 and 1: -2.2e-10 | merchant: w 0.4081 to 0.4081 (+0.00%), incumbent share 0.717 to 0.717
+  Beta(2, 2)             agency: incumbent profit -43%, CS +15%, p_T -6%, p_I -4%, own bookings +67%, incumbent bookings -20%; largest gain from another own price at 0, 0.5 and 1: -2.0e-11 | merchant: w 0.4042 to 0.4036 (-0.15%), incumbent share 0.530 to 0.511
+  Beta(2, 3)             agency: incumbent profit -30%, CS +15%, p_T -5%, p_I -3%, own bookings +67%, incumbent bookings -8%; largest gain from another own price at 0, 0.5 and 1: -1.9e-11 | merchant: w 0.4069 to 0.4066 (-0.06%), incumbent share 0.664 to 0.653
+  Beta(3, 2)             agency: incumbent profit -49%, CS +15%, p_T -6%, p_I -4%, own bookings +65%, incumbent bookings -26%; largest gain from another own price at 0, 0.5 and 1: -1.0e-09 | merchant: w 0.4026 to 0.4008 (-0.45%), incumbent share 0.477 to 0.436
+  Truncated normal       agency: incumbent profit -42%, CS +17%, p_T -6%, p_I -4%, own bookings +68%, incumbent bookings -16%; largest gain from another own price at 0, 0.5 and 1: -2.7e-10 | merchant: w 0.4056 to 0.4045 (-0.27%), incumbent share 0.570 to 0.540
+  economy tier, agency contract, lambda from 0 to 0.5 (both hotels are booked at these two intensities), and merchant contract, lambda from 0 to 1
+  Uniform                agency: incumbent profit -35%, CS +3.3%, p_T -2.8%, p_I -1.2%, own bookings +23%, incumbent bookings -20% | merchant: w 0.36675 to 0.36675 (-0.00%), incumbent share 0.245 to 0.245
+  Power function, k = 2  agency: incumbent profit -51%, CS +5.1%, p_T -2.7%, p_I -0.8%, own bookings +26%, incumbent bookings -38% | merchant: w 0.36117 to 0.36117 (-0.00%), incumbent share 0.106 to 0.106
+  Power function, k = 3  agency: incumbent profit -76%, CS +9.9%, p_T -3.6%, p_I -0.8%, own bookings +29%, incumbent bookings -66% | merchant: w 0.35837 to 0.35837 (+0.00%), incumbent share 0.049 to 0.049
+  Beta(2, 2)             agency: incumbent profit -42%, CS +3.7%, p_T -2.4%, p_I -0.8%, own bookings +24%, incumbent bookings -28% | merchant: w 0.36173 to 0.36183 (+0.03%), incumbent share 0.143 to 0.158
+  Beta(2, 3)             agency: incumbent profit -58%, CS +5.8%, p_T -2.6%, p_I -0.7%, own bookings +25%, incumbent bookings -46% | merchant: w 0.35883 to 0.35888 (+0.01%), incumbent share 0.072 to 0.078
+  Beta(3, 2)             agency: incumbent profit -37%, CS +3.0%, p_T -2.2%, p_I -0.9%, own bookings +23%, incumbent bookings -22% | merchant: w 0.36227 to 0.36249 (+0.06%), incumbent share 0.181 to 0.217
+  Truncated normal       agency: incumbent profit -42%, CS +3.7%, p_T -2.3%, p_I -0.6%, own bookings +24%, incumbent bookings -31% | merchant: w 0.36262 to 0.36237 (-0.07%), incumbent share 0.115 to 0.136
+  economy tier, the six other distributions: incumbent profit -37 to -76 percent, CS +3 to +10 percent, largest change of w in absolute value 0.07 percent
+| Distribution | Incumbent's profit | Consumer surplus | Price of the OTA's own hotel | Incumbent's price | Wholesale rate | Share at 0 | Share at 1 |
+|:---|:--|:--|:--|:--|:--|:--|:--|
+| Uniform | −57 | +17 | −8 | −5 | 0.00 | 38.1 | 38.1 |
+| Power function, k = 2 | −37 | +16 | −6 | −4 | 0.00 | 58.9 | 58.9 |
+| Power function, k = 3 | −25 | +15 | −4 | −3 | 0.00 | 71.7 | 71.7 |
+| Beta(2, 2) | −43 | +15 | −6 | −4 | −0.15 | 53.0 | 51.1 |
+| Beta(2, 3) | −30 | +15 | −5 | −3 | −0.06 | 66.4 | 65.3 |
+| Beta(3, 2) | −49 | +15 | −6 | −4 | −0.45 | 47.7 | 43.6 |
+| Truncated normal | −42 | +17 | −6 | −4 | −0.27 | 57.0 | 54.0 |
+Merchant contract, weight held by the incumbent
+  mu = 0.00: w 0.4025, p_I 0.7013, p_T 0.9458, CS 0.0498, incumbent profit 0.0060, OTA profit 0.0995 | gain of the incumbent from another wholesale rate +0.0e+00
+  mu = 0.50: w 0.3950, p_I 0.6975, p_T 0.9458, CS 0.0502, incumbent profit 0.0058, OTA profit 0.1004 | gain of the incumbent from another wholesale rate -1.1e-10
+  mu = 1.00: w 0.3850, p_I 0.6925, p_T 0.9458, CS 0.0509, incumbent profit 0.0053, OTA profit 0.1018 | gain of the incumbent from another wholesale rate -1.2e-10
+  CS rises by 2.3 percent as mu rises from 0 to 1; with the weight held by the OTA it rises from 0.0498 to 0.1990 (factor 4.0)
+  share of a fall in w passed on to p_I: 0.50
+Agency contract with a given commission, weight held by the incumbent
+  mu = 0.00: p_T 0.7501, p_I 0.5072, CS 0.1268, incumbent profit +0.0169, OTA profit 0.0609, incumbent bookings 0.3022 | gains from another own price: OTA -3.3e-08, incumbent +0.0e+00
+  mu = 0.25: p_T 0.7406, p_I 0.4913, CS 0.1337, incumbent profit +0.0146, OTA profit 0.0586, incumbent bookings 0.3394 | gains from another own price: OTA -1.0e-08, incumbent -2.5e-08
+  mu = 0.50: p_T 0.7283, p_I 0.4710, CS 0.1430, incumbent profit +0.0104, OTA profit 0.0559, incumbent bookings 0.3869 | gains from another own price: OTA -2.6e-08, incumbent -9.5e-10
+  mu = 0.75: p_T 0.7121, p_I 0.4440, CS 0.1563, incumbent profit +0.0023, OTA profit 0.0528, incumbent bookings 0.4499 | gains from another own price: OTA -3.8e-08, incumbent -2.5e-10
+  mu = 0.80: p_T 0.7083, p_I 0.4375, CS 0.1596, incumbent profit +0.0000, OTA profit 0.0521, incumbent bookings 0.4650 | gains from another own price: OTA +0.0e+00, incumbent +0.0e+00
+  mu = 1.00: p_T 0.6896, p_I 0.4065, CS 0.1766, incumbent profit -0.0133, OTA profit 0.0492, incumbent bookings 0.5373 | gains from another own price: OTA -3.3e-08, incumbent +5.5e-03
+  incumbent profit is zero at mu = 1 - r = 0.80 (profit there +0.0e+00); CS rises by 26 percent from mu = 0 to 0.80; with the weight held by the OTA CS rises by 17 percent from lambda = 0 to 1
+  the weight of the incumbent at which CS equals its level with the OTA's weight at one: mu = 0.617
+  effect of a small weight on CS at zero: incumbent 0.0236, OTA 0.0114
+Commission chosen by a profit-maximizing OTA, weight held by the incumbent
+  mu = 0.00: commission 0.468, CS 0.0486, incumbent profit 0.00358, OTA profit 0.1041
+  mu = 0.25: commission 0.475, CS 0.0501, incumbent profit 0.00234, OTA profit 0.1058
+  mu = 0.50: commission 0.484, CS 0.0525, incumbent profit 0.00018, OTA profit 0.1083
+  CS rises by 8 percent as mu rises from 0 to 0.5
+quality cost c = 0.70, commission r = 0.2
+  merchant chosen quality at lambda = 0, 0.25, 0.5, 0.75, 0.9, 1: 0.906, 0.906, 0.906, 0.906, 0.906, 0.906 | both hotels booked: True, True, True, True, True, True
+  agency   chosen quality at lambda = 0, 0.25, 0.5, 0.75, 0.9, 1: 0.543, 0.684, 0.807, 0.874, 0.879, 0.952 | both hotels booked: True, True, True, True, True, False
+  agency: with both hotels booked the chosen quality is highest at lambda = 0.86, where it is 0.880; at 0.85 it is 0.880; both hotels are booked at the chosen quality up to lambda = 0.94, where it is 0.876; from 0.95 the chosen quality is 0.952 = 2/(3c) and the incumbent has no bookings
+          chosen quality below the merchant level at every intensity with both hotels booked: True
+quality cost c = 0.75, commission r = 0.2
+  merchant chosen quality at lambda = 0, 0.25, 0.5, 0.75, 0.9, 1: 0.847, 0.847, 0.847, 0.847, 0.847, 0.847 | both hotels booked: True, True, True, True, True, True
+  agency   chosen quality at lambda = 0, 0.25, 0.5, 0.75, 0.9, 1: 0.547, 0.668, 0.767, 0.817, 0.819, 0.889 | both hotels booked: True, True, True, True, True, False
+  agency: with both hotels booked the chosen quality is highest at lambda = 0.84, where it is 0.821; at 0.85 it is 0.821; both hotels are booked at the chosen quality up to lambda = 0.96, where it is 0.814; from 0.97 the chosen quality is 0.889 = 2/(3c) and the incumbent has no bookings
+          chosen quality below the merchant level at every intensity with both hotels booked: True
